@@ -1,0 +1,285 @@
+/* --- Variablen & Grundeinstellungen --- */
+
+:root {
+    --ferrari-red: #ff2800;
+    /* Helles, aggressives Rot */
+    --ferrari-dark: #111111;
+    /* Fast Schwarz */
+    --ferrari-gray: #2c2c2c;
+    --text-light: #f0f0f0;
+    --text-dim: #b0b0b0;
+    --font-head: 'Orbitron', sans-serif;
+    --font-body: 'Roboto', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--ferrari-dark);
+    color: var(--text-light);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+
+/* --- Typografie --- */
+
+h1,
+h2,
+h3 {
+    font-family: var(--font-head);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+h1 {
+    font-size: 3.5rem;
+    color: var(--text-light);
+    text-shadow: 2px 2px 0px var(--ferrari-red);
+}
+
+h2 {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    border-left: 5px solid var(--ferrari-red);
+    padding-left: 15px;
+    color: var(--text-light);
+}
+
+p {
+    margin-bottom: 1rem;
+    color: var(--text-dim);
+}
+
+
+/* --- Header --- */
+
+.main-header {
+    height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.4)), url('Bild1.jpg');
+    /* Fallback, falls Bild1 als Hero geeignet ist */
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    /* Parallax-Effekt */
+    border-bottom: 4px solid var(--ferrari-red);
+}
+
+.header-content {
+    background: rgba(0, 0, 0, 0.6);
+    padding: 2rem;
+    border: 1px solid rgba(255, 40, 0, 0.3);
+    backdrop-filter: blur(5px);
+}
+
+.header-content p {
+    font-size: 1.2rem;
+    color: var(--ferrari-red);
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+
+/* --- Main Layout & Sections --- */
+
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 4rem 20px;
+}
+
+.content-section {
+    margin-bottom: 6rem;
+}
+
+
+/* Flexbox Layout für Intro & Specs (Text + Bild) */
+
+.intro,
+.specs-section {
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+}
+
+.text-block {
+    flex: 1;
+}
+
+.image-block {
+    flex: 1;
+}
+
+
+/* Bild-Styling */
+
+.img-responsive {
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    transition: transform 0.3s ease;
+}
+
+.img-responsive:hover {
+    transform: scale(1.02);
+}
+
+
+/* --- Galerie Grid --- */
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.gallery-item {
+    overflow: hidden;
+    border-radius: 4px;
+    border: 1px solid #333;
+}
+
+.gallery-item img {
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.1);
+}
+
+
+/* --- Video Section --- */
+
+.video-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    justify-content: center;
+}
+
+.video-item {
+    flex: 1 1 300px;
+    background: var(--ferrari-gray);
+    padding: 10px;
+    border-radius: 4px;
+    text-align: center;
+}
+
+.video-item iframe {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 2px;
+}
+
+.video-item p {
+    margin-top: 10px;
+    font-family: var(--font-head);
+    color: var(--text-light);
+    font-size: 0.9rem;
+}
+
+
+/* --- Specs Liste --- */
+
+.specs-section ul {
+    list-style: none;
+    padding: 0;
+}
+
+.specs-section li {
+    background: rgba(255, 255, 255, 0.05);
+    margin-bottom: 10px;
+    padding: 15px;
+    border-left: 3px solid var(--ferrari-red);
+    font-family: var(--font-head);
+    display: flex;
+    align-items: center;
+}
+
+
+/* --- Call to Action --- */
+
+.call-to-action {
+    text-align: center;
+    padding: 4rem 0;
+    background: var(--ferrari-gray);
+    border-radius: 8px;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: 12px 30px;
+    background-color: var(--ferrari-red);
+    color: white;
+    text-decoration: none;
+    font-family: var(--font-head);
+    text-transform: uppercase;
+    font-weight: bold;
+    border-radius: 2px;
+    transition: background 0.3s, transform 0.2s;
+}
+
+.btn:hover {
+    background-color: white;
+    color: var(--ferrari-red);
+    transform: translateY(-3px);
+}
+
+
+/* --- Footer --- */
+
+footer {
+    text-align: center;
+    padding: 2rem;
+    background: #000;
+    border-top: 2px solid var(--ferrari-red);
+    font-size: 0.9rem;
+}
+
+
+/* --- Animation Classes (für JS) --- */
+
+.fade-in {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    will-change: opacity, transform;
+}
+
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* --- Responsive Anpassungen --- */
+
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2.5rem;
+    }
+    .intro,
+    .specs-section {
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+    .specs-section {
+        /* Umkehren der Reihenfolge auf Mobile (Bild zuerst, dann Text) optional */
+        flex-direction: column-reverse;
+    }
+    .main-header {
+        height: 60vh;
+    }
+}
